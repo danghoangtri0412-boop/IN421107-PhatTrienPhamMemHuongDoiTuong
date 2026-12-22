@@ -27,7 +27,8 @@ public class InMemoryClubRepository : IClubRepository
     public Task AddAsync(Club club, CancellationToken ct = default)
     {
         // TODO 1c: thêm club vào _clubs
-        throw new NotImplementedException();
+        _clubs.Add(club);
+        return Task.CompletedTask;
     }
 
     public Task UpdateAsync(Club club, CancellationToken ct = default)
