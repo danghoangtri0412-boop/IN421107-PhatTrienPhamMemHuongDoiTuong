@@ -47,6 +47,12 @@ public class InMemoryClubRepository : IClubRepository
     public Task DeleteAsync(Guid id, CancellationToken ct = default)
     {
         // TODO 1e: xoá club theo Id; không thấy thì throw KeyNotFoundException
-        throw new NotImplementedException();
+        var club = _clubs.FirstOrDefault(c => c.Id == id);
+        if(club == null)
+        {
+            throw new KeyNotFoundException($"Không tìm thấy club {id}");
+        }
+        _clubs.Remove(club);
+        return Task.CompletedTask;
     }
 }
