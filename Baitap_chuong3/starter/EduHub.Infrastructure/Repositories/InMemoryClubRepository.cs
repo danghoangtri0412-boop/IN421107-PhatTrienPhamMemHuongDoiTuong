@@ -15,7 +15,7 @@ public class InMemoryClubRepository : IClubRepository
     public Task<IEnumerable<Club>> GetAllAsync(CancellationToken ct = default)
     {
         // TODO 1a: trả về bản sao danh sách _clubs (dùng Task.FromResult)
-        throw new NotImplementedException();
+        return Task.FromResult<IEnumerable<Club>>(_clubs.ToList());
     }
 
     public Task<Club?> GetByIdAsync(Guid id, CancellationToken ct = default)
